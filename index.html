@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <meta name="description" content="A sweet Valentine's Day message for someone special">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-gradient"></div>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <canvas id="heartCanvas"></canvas>
+
+    <div class="sparkle-container" id="sparkleContainer"></div>
+
+    <audio id="bgMusic" loop autoplay>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <main id="app">
+
+        <section id="page1" class="page active">
+            <div class="page-content">
+                <div class="floating-hearts">
+                    <span class="float-heart">💕</span>
+                    <span class="float-heart">💗</span>
+                    <span class="float-heart">💖</span>
+                </div>
+                <div class="glass-card main-card">
+                    <div class="card-glow"></div>
+                    <h1 class="title-main" id="mainQuestion">Will you be my Valentine?</h1>
+                    <p class="subtitle" id="subQuestion">Please say yes </p>
+                    <div class="button-group">
+                        <button id="yesBtn" class="btn btn-yes">
+                            <span class="btn-text">YES</span>
+                            <span class="btn-shine"></span>
+                        </button>
+                        <button id="noBtn" class="btn btn-no">
+                            <span class="btn-text">NO</span>
+                        </button>
+                    </div>
+                    <p id="noEscapeText" class="escape-text hidden"></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="page2" class="page">
+            <div class="page-content">
+                <div class="celebration-burst" id="celebrationBurst"></div>
+                <div class="glass-card">
+                    <div class="card-glow"></div>
+                    <div class="emoji-bounce">🎉</div>
+                    <h1 class="title-cursive" id="confirmTitle">YAAAY! Kamu beneran mauu hhe💗</h1>
+                    <div class="confirmation-box">
+                        <p id="confirmText">Mulai dari sekarang kamu resmi jadi…</p>
+                        <div class="badge-container">
+                            <div class="badge">
+                                <span class="badge-text">My Valentine</span>
+                                <div class="badge-sparkle"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button id="nextToPage3" class="btn btn-primary">
+                            <span class="btn-text">Lanjut </span>
+                            <span class="btn-shine"></span>
+                        </button>
+                        <button id="backToPage1" class="btn btn-ghost btn-small">Ulangi pertanyaan</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page3" class="page">
+            <div class="page-content flower-page">
+                <div class="falling-petals" id="petalsContainer"></div>
+                <div class="glass-card">
+                    <div class="card-glow"></div>
+                    <h1 class="title-cursive" id="flowerTitle">Ini kado spesial buat kamu, ejaa sayangg </h1>
+                    <div class="bouquet-wrapper">
+                        <div class="bouquet-glow"></div>
+                        <div class="bouquet" id="bouquet">
+                            <img src="assets/flower.png" alt="Buket Bunga" class="bouquet-img">
+                        </div>
+                    </div>
+                    <p id="bouquetMessage" class="bouquet-message hidden">Yeay! Udah jadi milik kamu 💕</p>
+                    <div class="button-group">
+                        <button id="takeBouquet" class="btn btn-primary">
+                            <span class="btn-text">Terima hadiahnya </span>
+                            <span class="btn-shine"></span>
+                        </button>
+                        <button id="nextToPage4" class="btn btn-primary hidden">
+                            <span class="btn-text">Next </span>
+                            <span class="btn-shine"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page4" class="page">
+            <div class="page-content">
+                <div class="glass-card collage-card">
+                    <div class="card-glow"></div>
+                    <h1 class="title-cursive" id="collageTitle">My Beautiful You</h1>
+                    <p class="collage-subtitle" id="collageSubtitle">Sejak kamu hadir, hal sederhana pun terasa
+                        istimewa. Happy Valentine, my favorite person. 💕</p>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <img src="assets/png1.jpeg" class="photo-preview" alt="Foto 1">
+                        </div>
+                        <div class="photo-item">
+                            <img src="assets/png2.jpeg" class="photo-preview" alt="Foto 2">
+                        </div>
+                        <div class="photo-item">
+                            <img src="assets/png3.jpeg" class="photo-preview" alt="Foto 3">
+                        </div>
+                        <div class="photo-item">
+                            <img src="assets/png4.jpeg" class="photo-preview" alt="Foto 4">
+                        </div>
+                    </div>
+                    <button id="nextToPage5" class="btn btn-primary">
+                        <span class="btn-text">Satu halaman lagi… </span>
+                        <span class="btn-shine"></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page5" class="page">
+            <div class="page-content">
+                <div id="confettiContainer" class="confetti-container"></div>
+
+                <div class="envelope-wrapper" id="envelopeWrapper">
+                    <div class="envelope-container">
+                        <div class="envelope" id="envelope">
+                            <div class="envelope-back"></div>
+                            <div class="letter" id="letter">
+                                <div class="letter-content">
+                                    <span class="letter-heart">💕</span>
+                                    <span class="letter-text">For You</span>
+                                </div>
+                            </div>
+                            <div class="envelope-front"></div>
+                            <div class="envelope-flap"></div>
+                        </div>
+                    </div>
+                    <p class="envelope-hint" id="envelopeHint">Tap untuk membuka</p>
+                </div>
+
+                <div class="glass-card final-card hidden" id="finalContent">
+                    <div class="card-glow"></div>
+                    <div class="final-emoji">💞</div>
+                    <h1 class="title-cursive title-final" id="finalTitle">Happy Valentine, My Love 💞</h1>
+                    <div class="message-box">
+                        <div class="message-decoration">✨</div>
+                        <p id="finalMessage">‎
+                           first of all aku mw ngomong, klo akuu ngga jago banget soal kata-kata romantis/puitis dll gitu, but today, 14 feb 2026 , -10 HARII LGII KMUU ULTAH HOREE) 🥳🥳😉, aku pngenn ngomong dari lubuk hati kuu terdalam. since you came into my life, everything feels different. lebih hangat, lebihh seru, lebih meaningful, lebih bahagiaa n everything. even hal² kecil jadi berasa@ spesial kalo ada kamu :3
+                           ‎n kamu tau ngga si(gatau psti), aku sering banget senyumm sendiri cuma GARAA" MIKIRIN KAMUU. the way you laugh, the way you talk about random things with that excited vibe, the way you care about me even in the smallest ways. Ituu semua bikin aku ngerasa beruntungg banget punya kamuu<3.‎
+                           ‎I love how strong you are, how soft your heart is, how you can be both sweet and tengil at the same time kamu tuh hhaax cantik? OFCCC. baik? BANGETT MELEBIHI KATAA BANGET.. cerewet? maybw hwhe tapi KALOO TENGIL IYA!. OKEI NEXT.‎
+                           with u, aku ngerasa bisa jadi diri aku sendirii. nggaa perlu pura" keren,(tpi emang keren sih yh) nggaa perlu jaim. you see me at my worst, at my most tired, at my most annoying.. and you still choose to stay. n that means more than you'll ever know.‎
+                           ‎valnetine inii mungkin cuma satu hari, but my love for you is not just for today (HHE). it's for every random tuesday night, every bad day, every silly fight that we fix together. i want to be there for youu, not just when it's easy, but especially when it's hard i promise to stay by your side forever.‎
+                           ‎and I'm sorry if I can't get you chocolate or flowers this time:((. i know those things are cute and romantic, and you deserve all of that and moree. aybe aku belumm bisa kasih hal² manis secara bentuk, but i hope you can feel how sincere my love is. my lovee for u, my loyalty, my time that's what I'm trying to give you fully.
+‎                        ‎   kaloo suatu hari kamu lagi capee sama dunia, i hope you remember tht youu have me. empat pulang, tempat ceritaa, tempat km bisaa jdi tengil, i'll always try to be your safe placee, the same way you are mine.
+‎                           Thank you for loving me, for trusting me, for giving me your heart. i promise i'll take care of it the best way i can.
+                        ‎   Happy Valentine’s Day, ejaaa sayangg🫂🤍🤍 i love you more than you know, moree than I show, and maybe more than I can even explain :))💕
+                        </p>
+                        <div class="message-decoration right">✨</div>
+                    </div>
+                    <div class="button-group final-buttons">
+                        <button id="restartBtn" class="btn btn-ghost">
+                            <span class="btn-text">Restart </span>
+                        </button>
+                        <button id="copyBtn" class="btn btn-primary">
+                            <span class="btn-text">Copy Message </span>
+                            <span class="btn-shine"></span>
+                        </button>
+                    </div>
+                    <p id="copyNotif" class="copy-notif hidden">Pesan berhasil dicopy! </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+
+</html>
+
